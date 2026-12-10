@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Clip Machine
 // @namespace    https://fxzfun.com/
-// @version      0.2
+// @version      0.3
 // @description  Use a url parameter to make your own clips
 // @author       FXZFun
 // @match        https://www.youtube.com/live/*
@@ -15,8 +15,9 @@
     'use strict';
 
     const params = new URLSearchParams(location.search);
-    let clipStart = params.get('t', null);
-    let clipEnd = params.get('et', null);
+    let [ns, clipStart, clipEnd] = params.get('t')?.split(',') ?? [];
+
+    if (ns !== 'ycm') return;
 
     const vid = document.querySelector('video');
 
