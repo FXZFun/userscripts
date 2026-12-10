@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Speed Changer
 // @namespace    https://fxzfun.com/userscripts
-// @version      0.2
+// @version      0.4
 // @description  Use a url parameter to change the video speed
 // @author       FXZFun
 // @match        https://www.youtube.com/live/*
@@ -10,13 +10,17 @@
 // @grant        none
 // @license      MIT
 // ==/UserScript==
- 
+
 (function() {
     'use strict';
- 
-    var params = new URLSearchParams(location.search);
-    var speed = params.get("s", null);
-    if (speed) {
-        document.querySelector("video").playbackRate = speed;
+
+    const params = new URLSearchParams(location.search);
+
+    for (const t of params.getAll('t')) {
+        const [ns, speed] = t?.split(',');
+
+        if (ns !== 'ysc') continue;
+
+        if (speed) document.querySelector("video").playbackRate = speed;
     }
 })();
